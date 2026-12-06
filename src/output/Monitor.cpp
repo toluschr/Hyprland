@@ -1399,6 +1399,10 @@ void CMonitor::changeWorkspace(const PHLWORKSPACE& pWorkspace, eWorkspaceChangeP
                     pWindow = Desktop::viewState()->hitTest().windowAt(g_pInputManager->getMouseCoordsInternal(),
                                                                        Desktop::View::RESERVED_EXTENTS | Desktop::View::INPUT_EXTENTS | Desktop::View::ALLOW_FLOATING);
 
+                // The focus should always follow to the new workspace.
+                if (pWindow && pWindow->m_monitor != m_self)
+                    pWindow.reset();
+
                 if (!pWindow)
                     pWindow = pWorkspace->getFocusCandidate();
             }
